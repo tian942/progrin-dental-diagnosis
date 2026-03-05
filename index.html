@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProGrin Dental — Growth Diagnosis · Kairo Growth Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0a1f35;
+  --navy-mid: #133150;
+  --teal: #0d7c66;
+  --teal-pale: #e6f5f2;
+  --gold: #c4973a;
+  --gold-pale: #f8f0df;
+  --red: #bf3535;
+  --red-pale: #fdf0ef;
+  --green: #1a7a45;
+  --green-pale: #e8f5ee;
+  --off-white: #f9f8f5;
+  --warm: #f2ede5;
+  --border: #e2dbd0;
+  --muted: #6b7280;
+  --text: #1e2632;
+  --white: #fff;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+/* COVER */
+.cover { background: var(--navy); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; position: relative; overflow: hidden; }
+.cover::before { content:''; position:absolute; top:-200px; right:-150px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(196,151,58,.09) 0%,transparent 70%); pointer-events:none; }
+.cover::after { content:''; position:absolute; bottom:-120px; left:-80px; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle,rgba(13,124,102,.07) 0%,transparent 70%); pointer-events:none; }
+.cover-tag { font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:28px; }
+.cover h1 { font-family:'Playfair Display',serif; font-size:clamp(2.6rem,5.5vw,4.6rem); font-weight:400; color:#fff; line-height:1.1; max-width:760px; margin-bottom:22px; }
+.cover h1 em { font-style:italic; color:var(--gold); }
+.cover-sub { font-size:17px; color:rgba(255,255,255,.52); max-width:480px; line-height:1.75; margin-bottom:60px; }
+.cover-stats { display:flex; gap:48px; flex-wrap:wrap; margin-bottom:0; }
+.stat label { display:block; font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.28); margin-bottom:6px; }
+.stat span { font-size:15px; color:rgba(255,255,255,.78); }
+.scroll-hint { position:absolute; bottom:36px; left:60px; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,.2); display:flex; align-items:center; gap:10px; }
+.scroll-hint::before { content:''; display:block; width:32px; height:1px; background:rgba(255,255,255,.15); }
+
+/* NAV */
+.nav { position:sticky; top:0; z-index:200; background:var(--navy); border-bottom:1px solid rgba(255,255,255,.07); display:flex; overflow-x:auto; scrollbar-width:none; padding:0 40px; }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { font-size:11px; font-weight:500; letter-spacing:.5px; color:rgba(255,255,255,.38); padding:16px 18px; white-space:nowrap; text-decoration:none; border-bottom:2px solid transparent; transition:all .2s; }
+.nav a:hover { color:rgba(255,255,255,.7); }
+.nav a.active { color:#fff; border-bottom-color:var(--gold); }
+
+/* LAYOUT */
+.section { max-width:920px; margin:0 auto; padding:76px 40px; }
+.section + .section { border-top:1px solid var(--border); }
+.alt-bg { background:var(--warm); }
+.dark-strip { background:var(--navy); }
+.dark-strip .inner { max-width:920px; margin:0 auto; padding:76px 40px; }
+
+.eyebrow { font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+h2.serif { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.75rem); font-weight:400; color:var(--navy); line-height:1.2; margin-bottom:18px; }
+.dark-strip h2.serif { color:#fff; }
+.intro-text { font-size:15.5px; color:var(--muted); line-height:1.8; max-width:640px; margin-bottom:44px; }
+.dark-strip .intro-text { color:rgba(255,255,255,.52); }
+
+/* DIAGNOSIS BLOCK */
+.diagnosis-quote { background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:0 4px 4px 0; padding:30px 34px; margin-bottom:44px; }
+.diagnosis-quote p { font-family:'Playfair Display',serif; font-size:18px; font-style:italic; color:var(--navy); line-height:1.72; }
+
+/* GAP VISUAL */
+.gap-grid { display:grid; grid-template-columns:1fr 60px 1fr; gap:20px; align-items:center; background:#fff; border:1px solid var(--border); border-radius:6px; padding:36px 32px; margin:44px 0; }
+.gap-col h3 { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+.gap-col.now h3 { color:var(--red); }
+.gap-col.future h3 { color:var(--green); }
+.gap-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.gap-col ul li { font-size:13.5px; color:var(--text); display:flex; gap:9px; align-items:flex-start; line-height:1.45; }
+.gap-col.now li::before { content:'✕'; color:var(--red); font-size:11px; flex-shrink:0; margin-top:2px; font-weight:700; }
+.gap-col.future li::before { content:'✓'; color:var(--green); font-size:12px; flex-shrink:0; margin-top:1px; font-weight:700; }
+.gap-mid { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.gap-arrow { font-size:22px; color:var(--gold); }
+.gap-mid-label { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); text-align:center; }
+
+/* FUNNEL TABLE */
+.funnel-table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+.funnel-table th { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--navy); background:var(--warm); padding:14px 18px; text-align:left; }
+.funnel-table td { font-size:13.5px; padding:14px 18px; border-top:1px solid var(--border); vertical-align:top; line-height:1.5; }
+.funnel-table td:first-child { font-weight:600; color:var(--navy); width:120px; white-space:nowrap; }
+.funnel-table td:nth-child(2) { width:100px; }
+.pill { display:inline-block; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 8px; border-radius:2px; }
+.pill.strong { background:var(--green-pale); color:var(--green); }
+.pill.moderate { background:var(--gold-pale); color:#8a6520; }
+.pill.weak { background:var(--red-pale); color:var(--red); }
+.pill.missing { background:#eee; color:#666; }
+
+/* VALUE SCORES */
+.scores-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:16px; margin:32px 0; }
+.score-card { background:#fff; border:1px solid var(--border); border-radius:4px; padding:20px 18px; }
+.score-card .score-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:400; line-height:1; margin-bottom:8px; }
+.score-card.high .score-num { color:var(--green); }
+.score-card.mid .score-num { color:var(--gold); }
+.score-card.low .score-num { color:var(--red); }
+.score-card h4 { font-size:12px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+.score-card p { font-size:12px; color:var(--muted); line-height:1.5; }
+.score-alert { background:var(--red-pale); border:1px solid rgba(191,53,53,.14); border-radius:4px; padding:16px 20px; margin-top:20px; font-size:14px; color:#7a1a1a; line-height:1.6; }
+.score-alert strong { color:var(--red); }
+
+/* PROBLEM CARDS */
+.prob-stack { display:flex; flex-direction:column; gap:16px; }
+.prob-card { background:#fff; border:1px solid var(--border); border-radius:4px; overflow:hidden; transition:box-shadow .2s; }
+.prob-card:hover { box-shadow:0 4px 18px rgba(0,0,0,.07); }
+.prob-trigger { width:100%; padding:22px 26px; background:#fff; border:none; cursor:pointer; display:flex; align-items:flex-start; gap:18px; text-align:left; transition:background .15s; }
+.prob-trigger:hover { background:#fdfaf6; }
+.prob-card.open .prob-trigger { background:#fdfaf6; border-bottom:1px solid var(--border); }
+.prob-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:400; color:var(--gold); line-height:1; flex-shrink:0; margin-top:-3px; }
+.prob-text { flex:1; }
+.prob-title { font-size:16px; font-weight:600; color:var(--navy); line-height:1.3; margin-bottom:5px; }
+.prob-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.tag-pill { display:inline-block; font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; padding:3px 8px; border-radius:2px; }
+.tag-pill.danger { background:var(--red-pale); color:var(--red); }
+.tag-pill.warning { background:var(--gold-pale); color:#8a6520; }
+.prob-sub { font-size:12.5px; color:var(--muted); }
+.prob-chevron { width:22px; height:22px; color:var(--muted); transition:transform .25s; flex-shrink:0; margin-top:3px; }
+.prob-card.open .prob-chevron { transform:rotate(180deg); }
+.prob-body { display:none; padding:26px 26px 26px 64px; }
+.prob-card.open .prob-body { display:block; }
+.prob-body p { font-size:14.5px; color:#444; line-height:1.78; margin-bottom:14px; }
+.prob-body p:last-child { margin-bottom:0; }
+.cost-box { background:var(--red-pale); border:1px solid rgba(191,53,53,.14); border-radius:3px; padding:15px 18px; margin:18px 0; display:flex; gap:11px; align-items:flex-start; }
+.cost-box .icon { font-size:17px; flex-shrink:0; margin-top:1px; }
+.cost-box p { font-size:13.5px; color:#7a1a1a; margin:0; line-height:1.6; }
+.cost-box strong { color:var(--red); }
+
+/* FIX CARDS */
+.fix-stack { display:flex; flex-direction:column; gap:28px; }
+.fix-card { background:#fff; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+.fix-head { padding:26px 30px; display:grid; grid-template-columns:52px 1fr; gap:20px; align-items:start; border-bottom:1px solid var(--border); background:linear-gradient(135deg,#fdfbf8,#fff); }
+.fix-icon { width:52px; height:52px; border-radius:50%; background:var(--gold-pale); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.fix-label { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.fix-card h3 { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:500; color:var(--navy); line-height:1.25; margin-bottom:7px; }
+.fix-card .fix-desc { font-size:13.5px; color:var(--muted); line-height:1.6; }
+.fix-cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:26px 30px; }
+.fix-cols h4 { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--navy); margin-bottom:12px; }
+.fix-cols ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.fix-cols li { font-size:13.5px; color:var(--text); display:flex; gap:9px; align-items:flex-start; line-height:1.5; }
+.fix-cols li::before { content:'→'; color:var(--gold); font-size:12px; flex-shrink:0; margin-top:1px; }
+.fix-outcome { padding:16px 30px; background:var(--green-pale); border-top:1px solid rgba(26,122,69,.1); display:flex; gap:11px; align-items:flex-start; }
+.fix-outcome .icon { font-size:15px; flex-shrink:0; margin-top:1px; }
+.fix-outcome p { font-size:13px; color:var(--green); font-weight:500; line-height:1.5; }
+
+/* MATH STRIP */
+.math-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-bottom:28px; }
+.math-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); border-radius:4px; padding:26px 22px; }
+.math-card .big { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:400; color:var(--gold); line-height:1; margin-bottom:8px; }
+.math-card h4 { font-size:13px; font-weight:600; color:rgba(255,255,255,.8); margin-bottom:6px; }
+.math-card p { font-size:12px; color:rgba(255,255,255,.38); line-height:1.5; }
+.math-note { font-size:13px; color:rgba(255,255,255,.38); font-style:italic; line-height:1.65; max-width:600px; }
+
+/* OUTREACH */
+.outreach-tabs { display:flex; gap:0; border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-bottom:20px; }
+.otab { flex:1; padding:12px 16px; font-size:12px; font-weight:600; letter-spacing:.3px; cursor:pointer; background:#fff; border:none; color:var(--muted); transition:all .15s; text-align:center; }
+.otab.active { background:var(--navy); color:#fff; }
+.email-panel { display:none; }
+.email-panel.active { display:block; }
+.email-box { background:#fff; border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.email-subj { background:var(--navy); color:rgba(255,255,255,.5); font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; padding:10px 22px; display:flex; gap:14px; align-items:center; }
+.email-subj span { color:#fff; font-family:'Inter',sans-serif; font-size:13px; font-weight:400; letter-spacing:0; text-transform:none; }
+.email-body { padding:28px 26px; font-size:14.5px; color:var(--text); line-height:1.8; white-space:pre-wrap; font-family:'Inter',sans-serif; }
+.email-actions { padding:12px 22px; background:var(--warm); border-top:1px solid var(--border); display:flex; gap:10px; align-items:center; }
+.score-badge { display:inline-flex; align-items:center; gap:6px; background:var(--green-pale); color:var(--green); font-size:12px; font-weight:600; padding:6px 14px; border-radius:2px; }
+.copy-btn { font-size:12px; font-weight:600; padding:7px 18px; background:var(--navy); color:#fff; border:none; border-radius:3px; cursor:pointer; display:flex; align-items:center; gap:7px; transition:background .15s; }
+.copy-btn:hover { background:var(--navy-mid); }
+.copy-btn.copied { background:#1a7a45; }
+.email-why { margin-top:14px; background:var(--gold-pale); border:1px solid rgba(196,151,58,.18); border-radius:4px; padding:16px 20px; font-size:13.5px; color:#6b4a0e; line-height:1.65; }
+.email-why strong { color:var(--gold); }
+
+/* TIMELINE */
+.tl { position:relative; padding-left:36px; }
+.tl::before { content:''; position:absolute; left:8px; top:8px; bottom:8px; width:2px; background:var(--border); }
+.tl-item { position:relative; margin-bottom:28px; }
+.tl-item::before { content:''; position:absolute; left:-31px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--gold); border:2px solid var(--off-white); }
+.tl-phase { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.tl-item h3 { font-size:15.5px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+.tl-item p { font-size:13.5px; color:var(--muted); line-height:1.65; }
+
+/* CLOSING */
+.closing { background:var(--navy); padding:96px 40px; text-align:center; }
+.closing h2 { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,4vw,3rem); font-weight:400; color:#fff; line-height:1.2; max-width:560px; margin:0 auto 18px; }
+.closing h2 em { font-style:italic; color:var(--gold); }
+.closing p { font-size:16px; color:rgba(255,255,255,.48); max-width:460px; margin:0 auto 44px; line-height:1.75; }
+.cta-btn { display:inline-block; background:var(--gold); color:#fff; font-size:14px; font-weight:600; letter-spacing:.5px; padding:15px 34px; border-radius:3px; text-decoration:none; transition:background .2s; }
+.cta-btn:hover { background:#b8872e; }
+.closing-note { margin-top:24px; font-size:12px; color:rgba(255,255,255,.18); }
+
+footer { background:#061525; color:rgba(255,255,255,.22); text-align:center; padding:26px; font-size:12px; }
+footer span { color:var(--gold); }
+
+@media(max-width:680px){
+  .cover{padding:60px 24px; min-height:auto; padding-bottom:80px;}
+  .section{padding:52px 22px;}
+  .gap-grid{grid-template-columns:1fr;}
+  .gap-mid{display:none;}
+  .fix-cols{grid-template-columns:1fr;}
+  .prob-body{padding-left:22px;}
+  .nav{padding:0 14px;}
+  .cover-stats{gap:24px;}
+  .scroll-hint{left:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-tag">Kairo Growth Agency · Growth Diagnosis</div>
+  <h1>ProGrin has built a<br><em>10-location reputation.</em><br>Here's why the patients<br>still can't find it.</h1>
+  <p class="cover-sub">A full audit of ProGrin Dental's growth gaps — and three precise systems to fix them.</p>
+  <div class="cover-stats">
+    <div class="stat"><label>Prepared for</label><span>Brent Ayers, ProGrin Dental</span></div>
+    <div class="stat"><label>Prepared by</label><span>Kairo Growth Agency</span></div>
+    <div class="stat"><label>Confidence score</label><span>78 / 100</span></div>
+    <div class="stat"><label>Date</label><span>March 2026</span></div>
+  </div>
+  <div class="scroll-hint">Scroll to read</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#diagnosis" class="active">Diagnosis</a>
+  <a href="#funnel">Funnel Audit</a>
+  <a href="#problems">The 4 Problems</a>
+  <a href="#fixes">The 3 Fixes</a>
+  <a href="#math">The Math</a>
+  <a href="#outreach">Outreach Copy</a>
+  <a href="#plan">90-Day Plan</a>
+</nav>
+
+<!-- DIAGNOSIS -->
+<div id="diagnosis">
+<div class="section">
+  <div class="eyebrow">The honest diagnosis</div>
+  <h2 class="serif">Great clinical practice. Nearly invisible online. That gap is entirely fixable.</h2>
+  <div class="diagnosis-quote">
+    <p>"ProGrin has the hardest thing — a 4.8-star reputation across 5,000+ reviews and 10 locations that patients love. The problem is not what happens inside the practice. It's how many people can find the front door."</p>
+  </div>
+  <p style="font-size:15.5px;color:#444;line-height:1.8;margin-bottom:18px;">A 10-location dental group with ProGrin's reputation should be generating 15,000–30,000 monthly website visitors. ProGrin is generating 2,123. That is roughly 212 visitors per location per month — fewer than 7 people per day walking through the digital front door of each practice.</p>
+  <p style="font-size:15.5px;color:#444;line-height:1.8;margin-bottom:18px;">This is not a clinical problem. The reviews prove the clinical experience is exceptional. This is a distribution problem — the kind that is entirely fixable with the right systems in place.</p>
+  <p style="font-size:15.5px;color:#444;line-height:1.8;">The three gaps: not enough people can find ProGrin online, the small number who do find it have no path back if they don't book on the first visit, and the existing patient base — ProGrin's most powerful growth asset — is not being activated as a referral engine.</p>
+
+  <div class="gap-grid">
+    <div class="gap-col now">
+      <h3>Where ProGrin Is Now</h3>
+      <ul>
+        <li>2,123 monthly website visitors across 10 locations — less than 7/day per location</li>
+        <li>No paid search or Meta ads detected</li>
+        <li>No email capture for visitors who don't book</li>
+        <li>No retargeting system — warm visitors leave and are never reached again</li>
+        <li>No structured referral program despite 5,000+ happy patients</li>
+        <li>Review goldmine completely untapped as a marketing asset</li>
+      </ul>
+    </div>
+    <div class="gap-mid">
+      <div class="gap-arrow">→</div>
+      <div class="gap-mid-label">90 days</div>
+    </div>
+    <div class="gap-col future">
+      <h3>Where ProGrin Could Be</h3>
+      <ul>
+        <li>22–42 new patients per month from Google + Meta paid campaigns</li>
+        <li>120–255 recovered non-booking visitors per month via retargeting</li>
+        <li>Email nurture system converting warm visitors who weren't ready to book</li>
+        <li>Structured referral program generating 30–60 new patients/month at near-zero cost</li>
+        <li>5,000+ reviews actively driving new patient trust and decisions</li>
+        <li>Growth driven by systems, not solely by word-of-mouth</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FUNNEL AUDIT -->
+<div id="funnel" class="alt-bg" style="border-top:1px solid var(--border);">
+<div class="section" style="background:transparent;">
+  <div class="eyebrow">Funnel map</div>
+  <h2 class="serif">Where the patient journey breaks down</h2>
+  <p class="intro-text">Every layer of the patient acquisition funnel was assessed. Two layers are critically broken. The bottleneck is clear.</p>
+
+  <table class="funnel-table">
+    <thead>
+      <tr>
+        <th>Layer</th>
+        <th>Status</th>
+        <th>What We Found</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Awareness</td><td><span class="pill weak">Weak</span></td><td>2,123 monthly visits for a 10-location practice is critically low. Google Maps exists but paid search is negligible. No Meta or TikTok ads detected. ProGrin is invisible to thousands of South Carolinians searching for a dentist daily.</td></tr>
+      <tr><td>Interest</td><td><span class="pill moderate">Moderate</span></td><td>Website is clean with two CTAs. Chat widget present. But no lead magnet, no quiz, and no email capture for visitors who don't book immediately.</td></tr>
+      <tr><td>Consideration</td><td><span class="pill missing">Missing</span></td><td>No email nurture sequence. No retargeting ads for website visitors. No follow-up system for people who visit but don't book. Warm visitors leave and never come back.</td></tr>
+      <tr><td>Decision</td><td><span class="pill moderate">Moderate</span></td><td>Online scheduling exists. But no urgency, no offer, and no specific reason to book today versus next week. High-intent visitors need a reason to act now.</td></tr>
+      <tr><td>Retention</td><td><span class="pill weak">Weak</span></td><td>No visible referral program. No email newsletter. No system to turn ProGrin's 5,000+ happy patients into an active referral engine. The biggest untapped asset in the practice.</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:28px;background:var(--red-pale);border:1px solid rgba(191,53,53,.14);border-radius:4px;padding:18px 22px;">
+    <p style="font-size:14px;color:#7a1a1a;line-height:1.65;"><strong style="color:var(--red);">Primary bottleneck: Awareness + Lead Capture.</strong> With only 2,123 monthly visitors across 10 locations, the practice is operating at roughly 10% of its potential digital reach. A single-location dental practice in a competitive market should generate 3,000–5,000 monthly visits. A 10-location group should be at 15,000–30,000+.</p>
+  </div>
+</div>
+</div>
+
+<!-- VALUE SCORES -->
+<div id="problems">
+<div class="section">
+  <div class="eyebrow">Value equation scoring</div>
+  <h2 class="serif">The 4 components — and the one that's killing conversion</h2>
+  <p class="intro-text">Scored across the four dimensions every prospect subconsciously evaluates before booking. One score is dragging everything down.</p>
+
+  <div class="scores-grid">
+    <div class="score-card high">
+      <div class="score-num">9/10</div>
+      <h4>Dream Outcome</h4>
+      <p>Perfect smile, no pain, affordable — universally understood and desired. ProGrin's positioning here is strong.</p>
+    </div>
+    <div class="score-card high">
+      <div class="score-num">8/10</div>
+      <h4>Perceived Likelihood</h4>
+      <p>5,000+ Google reviews at 4.8 stars is excellent social proof. This is working hard for the practice.</p>
+    </div>
+    <div class="score-card mid">
+      <div class="score-num">7/10</div>
+      <h4>Time to Result</h4>
+      <p>Same-day emergency appointments available. Routine scheduling is standard. Solid but not differentiated.</p>
+    </div>
+    <div class="score-card low">
+      <div class="score-num">4/10</div>
+      <h4>Effort & Sacrifice</h4>
+      <p>No insurance navigation help upfront, no pricing transparency, no booking confirmation flow. High friction for a high-intent visitor.</p>
+    </div>
+  </div>
+
+  <div class="score-alert"><strong>Lowest component: Effort & Sacrifice (4/10).</strong> The booking process creates unnecessary friction. Patients don't know what to expect, what it will cost, or whether their specific insurance is accepted until they call. In a world where people can book anything from a restaurant to a haircut in 30 seconds, this friction is a direct conversion killer for high-intent visitors who would otherwise become patients.</div>
+
+  <!-- Problems -->
+  <div style="margin-top:56px;">
+    <div class="eyebrow">Root cause analysis</div>
+    <h2 class="serif" style="margin-bottom:12px;">The 4 problems costing ProGrin patients right now</h2>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.7;margin-bottom:32px;">Each one has a direct, measurable cost. Click to expand the full breakdown.</p>
+
+    <div class="prob-stack">
+
+      <div class="prob-card open" id="p1">
+        <button class="prob-trigger" onclick="toggleP('p1')">
+          <div class="prob-num">01</div>
+          <div class="prob-text">
+            <div class="prob-title">ProGrin is nearly invisible to the patients actively searching for it</div>
+            <div class="prob-meta"><span class="tag-pill danger">Critical</span><span class="prob-sub">2,123 monthly visits · No paid search · No Meta ads</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>Every day in South Carolina, thousands of people search Google for "dentist near me," "dental implants," "emergency dentist," "teeth whitening." Right now, ProGrin is not appearing in front of most of them. With no paid search presence and minimal organic reach, the practice is invisible to the exact people who are ready to book an appointment today.</p>
+          <p>The reviews are excellent. The brand is strong. The locations are well-placed. But none of that matters if people searching for a dentist in ProGrin's markets cannot find the practice before they find a competitor.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>At an average patient lifetime value of $5,000, missing even <strong>50 new patients per month across 10 locations represents $250,000 in lost lifetime value every single month</strong> — not annually. Monthly. The dental industry benchmarks show a well-run Google Ads campaign generates new patient leads at $40–$80 per lead. The ROI on fixing this is one of the highest available to any healthcare practice.</p></div>
+        </div>
+      </div>
+
+      <div class="prob-card" id="p2">
+        <button class="prob-trigger" onclick="toggleP('p2')">
+          <div class="prob-num">02</div>
+          <div class="prob-text">
+            <div class="prob-title">1,500+ warm visitors leave every month and are never reached again</div>
+            <div class="prob-meta"><span class="tag-pill danger">Critical</span><span class="prob-sub">No email capture · No retargeting · No follow-up system</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>Of the 2,123 people who visit ProGrin's website each month, the vast majority leave without booking. This is normal — industry data shows 70–80% of dental website visitors don't book on their first visit. They get distracted, they want to compare options, or they're not ready yet.</p>
+          <p>What is not normal — and is entirely fixable — is having zero mechanism to reach those visitors again. No retargeting pixels. No email capture. No follow-up sequence. These are warm, high-intent people who were actively searching for a dentist. They found ProGrin. They left. And ProGrin never speaks to them again.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>If even <strong>10% of the 1,500–1,700 non-booking visitors per month could be recovered</strong> through a retargeting and email follow-up system, that is 150–170 additional booking opportunities per month — from traffic that is already arriving and already interested, at zero additional acquisition cost.</p></div>
+        </div>
+      </div>
+
+      <div class="prob-card" id="p3">
+        <button class="prob-trigger" onclick="toggleP('p3')">
+          <div class="prob-num">03</div>
+          <div class="prob-text">
+            <div class="prob-title">5,000+ happy patients are not being activated as a referral engine</div>
+            <div class="prob-meta"><span class="tag-pill danger">Critical</span><span class="prob-sub">No referral program · No review amplification · Goldmine sitting idle</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>ProGrin has 5,000+ Google reviews at 4.8 stars. That means thousands of patients left the practice happy enough to take 60 seconds to publicly praise their experience. That is an extraordinary signal of patient satisfaction — and it is almost entirely untapped as a growth asset.</p>
+          <p>In dental, referred patients have a 37% higher retention rate and a 25% higher lifetime value than patients acquired through advertising. A patient who refers a friend is also far more likely to stay long-term themselves. Yet there is no structured referral program, no post-visit review automation beyond what Google captures organically, and no mechanism to turn ProGrin's best ambassadors into active growth partners.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>If ProGrin's active patient base is even 5,000 patients and each refers just 0.1 new patients per year through a structured program, that is <strong>500 new patients annually at near-zero acquisition cost</strong> — compared to $40–$80 per lead from paid advertising, with significantly higher lifetime value.</p></div>
+        </div>
+      </div>
+
+      <div class="prob-card" id="p4">
+        <button class="prob-trigger" onclick="toggleP('p4')">
+          <div class="prob-num">04</div>
+          <div class="prob-text">
+            <div class="prob-title">The booking process creates friction that turns ready patients away</div>
+            <div class="prob-meta"><span class="tag-pill warning">High Priority</span><span class="prob-sub">No pricing transparency · No insurance clarity upfront · No urgency</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>A high-intent visitor arrives at progrin.com. They want to book. But they don't know what their first visit will cost. They don't know if their specific insurance plan is accepted. They don't know what to expect when they arrive. They have to call to find out.</p>
+          <p>In 2026, that friction is a conversion killer. People can book a restaurant, a hotel, a car service, and a haircut without speaking to anyone. When a dental practice requires a phone call to answer basic questions, a significant percentage of ready-to-book patients will choose the competitor whose website answers those questions upfront.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>The InstaGrin in-house savings plan is a powerful hook for uninsured patients — but it's not prominently featured in the booking flow. <strong>Surfacing pricing clarity and insurance transparency earlier in the patient journey</strong> is a low-cost, high-impact change that directly reduces drop-off at the decision stage.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- THE 3 FIXES -->
+<div id="fixes" class="alt-bg" style="border-top:1px solid var(--border);">
+<div class="section" style="background:transparent;">
+  <div class="eyebrow">The solution</div>
+  <h2 class="serif">Three fixes. Precise sequence. Measurable results at each stage.</h2>
+  <p class="intro-text">These are not vague strategies. Each fix is a specific system with defined deliverables and trackable outcomes within 90 days.</p>
+
+  <div class="fix-stack">
+
+    <div class="fix-card">
+      <div class="fix-head">
+        <div class="fix-icon">📍</div>
+        <div>
+          <div class="fix-label">Fix 01 · Install First</div>
+          <h3>Location-Specific Google Ads + Meta Lead Generation System</h3>
+          <p class="fix-desc">Make ProGrin visible to every South Carolinian searching for a dentist right now. Build paid channels that consistently fill appointment books.</p>
+        </div>
+      </div>
+      <div class="fix-cols">
+        <div>
+          <h4>What We Build</h4>
+          <ul>
+            <li>10 location-specific Google Search campaigns targeting "dentist near me [city]," "dental implants [city]," "emergency dentist [city]," "clear aligners [city]"</li>
+            <li>Each campaign links to a location-specific landing page — not the homepage — with local reviews, team photos, and a single "Book This Week" CTA</li>
+            <li>Meta lead generation ads targeting 10-mile radius around each location using before/after imagery, patient testimonials, and InstaGrin savings plan as hook for uninsured patients</li>
+            <li>Creative rotation every 2 weeks to prevent ad fatigue</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How It Performs</h4>
+          <ul>
+            <li>$8,000/month ad spend generates 80–150 new patient leads per month at dental industry benchmarks</li>
+            <li>At 40% booking rate and 70% show rate: 22–42 new patients per month</li>
+            <li>Average first-visit revenue: $200–$400</li>
+            <li>Average patient lifetime value: $5,000</li>
+            <li>$8K investment → $110K–$210K in new patient lifetime value generated monthly</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fix-outcome">
+        <div class="icon">📈</div>
+        <p>22–42 new patients per month from paid traffic alone. At $5,000 average lifetime value, this represents $110,000–$210,000 in new patient lifetime value generated monthly from an $8,000 ad investment. One of the highest ROI channels available to a dental group at ProGrin's stage.</p>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-head">
+        <div class="fix-icon">🎯</div>
+        <div>
+          <div class="fix-label">Fix 02 · Install Second</div>
+          <h3>The Non-Booker Recovery System — Retargeting + Email Capture</h3>
+          <p class="fix-desc">Stop losing the 1,500+ warm visitors who leave every month without booking. Build the system that brings them back.</p>
+        </div>
+      </div>
+      <div class="fix-cols">
+        <div>
+          <h4>What We Build</h4>
+          <ul>
+            <li>Meta Pixel and Google Tag installed immediately to start building retargeting audiences from day one</li>
+            <li>Lead magnet: "Your First Visit Guide: What to Expect at ProGrin + How to Maximize Your Insurance Benefits" — captures emails from visitors not ready to book</li>
+            <li>5-email nurture sequence: Day 1 (guide + welcome), Day 3 (meet your team), Day 7 (patient story + InstaGrin details), Day 14 (social proof), Day 21 (limited new patient offer)</li>
+            <li>Retargeting ads on Meta and Google Display targeting website visitors who didn't book — featuring 4.8-star rating, patient photos, and direct booking CTA</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How It Converts</h4>
+          <ul>
+            <li>A well-executed non-booker recovery system in dental recovers 8–15% of non-booking visitors within 30 days</li>
+            <li>For ProGrin: 120–255 additional booking opportunities per month from existing traffic</li>
+            <li>Zero additional spend on awareness — these visitors already arrived and already showed interest</li>
+            <li>Email list compounds over time: every month adds more warm prospects into the nurture pipeline</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fix-outcome">
+        <div class="icon">📈</div>
+        <p>120–255 additional booking opportunities per month recovered from visitors who would otherwise be permanently lost. No additional ad spend required — this converts traffic that is already arriving. The email list becomes a compounding asset that grows in value every month.</p>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-head">
+        <div class="fix-icon">⭐</div>
+        <div>
+          <div class="fix-label">Fix 03 · Install Third</div>
+          <h3>Referral + Review Amplification Machine</h3>
+          <p class="fix-desc">Turn 5,000+ happy patients and 4.8-star reviews from passive assets into an active, systematic growth engine.</p>
+        </div>
+      </div>
+      <div class="fix-cols">
+        <div>
+          <h4>What We Build</h4>
+          <ul>
+            <li>"ProGrin Family Referral Program" — every existing patient receives a digital and physical referral card offering $50 credit for every referred patient who completes a first appointment</li>
+            <li>Post-visit review automation: every patient receives a text 2 hours after their appointment asking for a Google review, with direct link</li>
+            <li>5-star patients receive immediate follow-up asking them to share on Facebook</li>
+            <li>"Patient of the Month" social media feature celebrating long-term patients and encouraging sharing</li>
+            <li>Quarterly Instagram/Facebook "Smile Makeover" contest — authentic UGC + massive social reach</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How It Compounds</h4>
+          <ul>
+            <li>Referred patients have 37% higher retention and 25% higher lifetime value than ad-acquired patients</li>
+            <li>A structured referral program in dental generates 15–25% of new patient volume within 6 months of launch</li>
+            <li>For a 10-location practice: 30–60 additional new patients per month at near-zero acquisition cost</li>
+            <li>Referral program cost per patient: $50 credit — compared to $40–$80 per lead from paid advertising</li>
+            <li>UGC content from the contest fuels ad creative at zero production cost</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fix-outcome">
+        <div class="icon">📈</div>
+        <p>30–60 additional new patients per month at near-zero acquisition cost, with 37% higher retention and 25% higher lifetime value than ad-acquired patients. The referral program becomes a self-sustaining growth channel that gets stronger the longer it runs.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- MATH -->
+<div id="math" class="dark-strip">
+<div class="inner">
+  <div class="eyebrow">The upside</div>
+  <h2 class="serif">What this looks like in 12 months</h2>
+  <p class="intro-text">Conservative projections based on dental industry benchmarks — not optimistic assumptions.</p>
+  <div class="math-grid">
+    <div class="math-card"><div class="big">22–42</div><h4>New patients/month from paid ads</h4><p>Google + Meta at $8K/month ad spend, at dental industry benchmark conversion rates.</p></div>
+    <div class="math-card"><div class="big">120–255</div><h4>Recovered non-bookers/month</h4><p>From the retargeting + email capture system, at 8–15% non-booker recovery rate.</p></div>
+    <div class="math-card"><div class="big">30–60</div><h4>Referred new patients/month</h4><p>From a structured referral program within 6 months of launch. Near-zero acquisition cost.</p></div>
+    <div class="math-card"><div class="big">$5,000</div><h4>Average patient lifetime value</h4><p>Routine care + one major procedure over 3–5 years. Referred patients average 25% higher.</p></div>
+  </div>
+  <p class="math-note">Combined impact at full execution: 72–102 incremental new patients per month across the three channels. At $5,000 average lifetime value, that represents $360,000–$510,000 in new patient lifetime value generated monthly. These projections assume conservative industry benchmarks throughout.</p>
+</div>
+</div>
+
+<!-- OUTREACH COPY -->
+<div id="outreach">
+<div class="section">
+  <div class="eyebrow">Cold outreach — ready to send</div>
+  <h2 class="serif">Two email approaches for Brent Ayers — with our recommendation</h2>
+  <p class="intro-text">Both versions written and scored. One clear winner based on ProGrin's specific culture and positioning.</p>
+
+  <div class="outreach-tabs">
+    <button class="otab active" onclick="switchTab('v-a')">Version A — Direct Data Approach <span style="opacity:.6;font-weight:400;">(85/100)</span></button>
+    <button class="otab" onclick="switchTab('v-b')">Version B — Praise & Pivot ★ Recommended <span style="opacity:.6;font-weight:400;">(89/100)</span></button>
+  </div>
+
+  <div class="email-panel active" id="v-a">
+    <div class="email-box">
+      <div class="email-subj">Subject <span>ProGrin's new patient volume</span></div>
+      <div class="email-body" id="em-a">Brent,
+
+I was looking at ProGrin's online presence and was struck by two numbers: 10 locations and 5,000+ five-star reviews.
+
+What was surprising was the third number: your website gets about 2,100 visits per month. That's less than 7 visitors per day for each of your 10 locations.
+
+My team specializes in one thing: filling that gap for multi-location dental groups. We build the patient acquisition systems that turn a great clinical reputation into a dominant market share.
+
+I've put together a 3-page growth plan for ProGrin that outlines the three specific systems we'd build to double your new patient volume in the next 6–9 months. It's not a sales pitch; it's a blueprint.
+
+Are you open to reviewing it?
+
+Best,
+[Your Name]</div>
+      <div class="email-actions">
+        <span class="score-badge">Score: 85/100</span>
+        <button class="copy-btn" onclick="copyEm('em-a',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Email</button>
+      </div>
+    </div>
+    <div class="email-why">Strengths: The "7 visitors per day" metric is immediately striking and specific. Direct CTA, low-friction ask. Weakness: Can feel slightly confrontational for a practice built on patient experience. Use this version for owners who respond to data-driven challenges.</div>
+  </div>
+
+  <div class="email-panel" id="v-b">
+    <div class="email-box">
+      <div class="email-subj">Subject <span>Your 5,000+ reviews</span></div>
+      <div class="email-body" id="em-b">Brent,
+
+I came across ProGrin Dental and was genuinely impressed. It's rare to see a 10-location dental group maintain a 4.8-star rating across 5,000+ reviews. It's clear your team is exceptional at delivering the "Perfect Patient Experience."
+
+My company helps practices like yours translate that world-class clinical reputation into dominant new patient growth. We've found that most top-tier practices are so focused on patient care that they miss the three key systems for patient acquisition.
+
+Based on what we can see from the outside, we believe ProGrin could be generating 3–5x more new patients per month by implementing these three systems.
+
+I've outlined them in a short video specifically for you. It's 3 minutes long and breaks down the exact strategy.
+
+Can I send you the link?
+
+Best,
+[Your Name]</div>
+      <div class="email-actions">
+        <span class="score-badge">Score: 89/100 ★</span>
+        <button class="copy-btn" onclick="copyEm('em-b',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Email</button>
+      </div>
+    </div>
+    <div class="email-why"><strong>Our recommendation:</strong> Use Version B as primary outreach. ProGrin is built around the "Perfect Patient Experience" — a practice that prioritizes patient care responds better to a collaborative, rapport-first approach. Leading with genuine praise shows we understand what they've built. The personalized video offer is a pattern-interrupt that stands out in any inbox. Subject line "Your 5,000+ reviews" is a near-guaranteed open from any dental practice owner.</div>
+  </div>
+</div>
+</div>
+
+<!-- 90-DAY PLAN -->
+<div id="plan" class="alt-bg" style="border-top:1px solid var(--border);">
+<div class="section" style="background:transparent;">
+  <div class="eyebrow">Implementation</div>
+  <h2 class="serif">90-day execution timeline</h2>
+  <p class="intro-text">Three phases. Clear deliverables at each milestone. Revenue impact visible by day 30.</p>
+  <div class="tl">
+    <div class="tl-item"><div class="tl-phase">Days 1–14 · Foundation</div><h3>Tracking, Pixel Install & Location Pages</h3><p>Meta Pixel and Google Tag installed across all 10 locations. 10 location-specific landing pages built. Lead magnet PDF created and opt-in flow configured. Google Ads campaigns built and in review.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 15–30 · Launch</div><h3>Paid Campaigns + Email Sequence Live</h3><p>Google Search campaigns live across all 10 location targets. Meta lead gen ads running within 10-mile radius of each location. 5-email nurture sequence configured and live in GoHighLevel. First retargeting audiences building.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 31–45 · Recovery System</div><h3>Retargeting Ads Active</h3><p>Retargeting audiences are now large enough to run efficiently (30-day minimum to build). Meta and Google Display retargeting ads live. First email sequence completers reaching Day 21 offer.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 46–60 · Referral Program</div><h3>ProGrin Family Referral Program Launched</h3><p>Referral card designed (digital + physical). Post-visit review automation configured. Patient of the Month social series launched. Referral tracking integrated with practice management system.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 61–90 · Optimize & Scale</div><h3>Data Review + Scale Winners</h3><p>Full 60-day data review: which locations are converting best, which ad creative performs, which email subject lines drive opens. Scale budget to highest-performing locations. Build Smile Makeover contest for Q2 UGC campaign.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2>ProGrin has already done<br>the <em>hard part.</em></h2>
+  <p>A 4.8-star reputation across 5,000+ reviews and 10 locations of patients who love their experience. The systems to make that excellence visible — and to turn it into dominant market share — are entirely buildable.</p>
+  <a href="mailto:hello@kairogrowth.com" class="cta-btn">Schedule a Call with Kairo →</a>
+  <p class="closing-note">Confidence score: 78/100 based on verified traffic data, confirmed absence of paid advertising, and confirmed absence of email capture and retargeting. Would increase to 90+ with current new patient volume and existing marketing spend data.</p>
+</div>
+
+<footer>Prepared by <span>Kairo Growth Agency</span> for ProGrin Dental (Brent Ayers) · March 2026 · Confidential</footer>
+
+<script>
+function toggleP(id){document.getElementById(id).classList.toggle('open');}
+function switchTab(tab){document.querySelectorAll('.otab').forEach((t,i)=>{t.classList.toggle('active',['v-a','v-b'][i]===tab);});document.querySelectorAll('.email-panel').forEach(p=>{p.classList.toggle('active',p.id===tab);});}
+function copyEm(id,btn){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{const o=btn.innerHTML;btn.innerHTML='✓ Copied!';btn.classList.add('copied');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied');},2000);});}
+const navLinks=document.querySelectorAll('.nav a');
+const sections=['diagnosis','funnel','problems','fixes','math','outreach','plan'];
+window.addEventListener('scroll',()=>{let c='diagnosis';sections.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-110)c=id;});navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c);});});
+</script>
+</body>
+</html>
